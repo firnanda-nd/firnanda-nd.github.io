@@ -94,12 +94,111 @@
             gap: 0.5rem;
         }
 
+        .nav-btn.nav-export {
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+        .nav-btn.nav-export:hover {
+            background: #28a745;
+            color: var(--putih);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .nav-btn.nav-import {
+            border-color: #007bff;
+            color: #007bff;
+        }
+
+        .nav-btn.nav-import:hover {
+            background: #007bff;
+            color: var(--putih);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        }
+
         .nav-btn:hover, .nav-btn.active {
             background: var(--merah-primary);
             color: var(--putih);
             transform: translateY(-2px);
             box-shadow: 0 4px 12px var(--shadow);
         }
+
+        .nav-export:hover, .nav-export.active {
+            background: #28a745 !important;
+            color: var(--putih) !important;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3) !important;
+        }
+
+        .nav-import:hover, .nav-import.active {
+            background: #007bff !important;
+            color: var(--putih) !important;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3) !important;
+        }
+
+        /* Import Modal Progress */
+        .import-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .import-modal.active {
+            display: flex;
+        }
+
+        .import-modal-content {
+            background: var(--putih);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        .import-progress {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .import-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--merah-primary), var(--merah-light));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .import-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .import-stat {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .import-stat.success { background: #d4edda; color: #155724; }
+        .import-stat.error { background: #f8d7da; color: #721c24; }
+        .import-stat.info { background: #d1ecf1; color: #0c5460; }
 
         /* Container */
         .container {
@@ -293,6 +392,75 @@
 
         .status-badge.hadir {
             background: #28a745;
+        }
+
+        /* Upload Foto */
+        .upload-foto-trigger {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 28px;
+            height: 28px;
+            background: var(--merah-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.75rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .upload-foto-trigger:hover {
+            transform: scale(1.15);
+            background: var(--merah-secondary);
+        }
+
+        .foto-preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .foto-preview-modal.active {
+            display: flex;
+        }
+
+        .foto-preview-modal img {
+            max-width: 80%;
+            max-height: 70vh;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .foto-preview-close {
+            background: var(--putih);
+            color: var(--hitam);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .foto-preview-close:hover {
+            transform: scale(1.05);
+            background: var(--merah-primary);
+            color: var(--putih);
         }
 
         /* Absensi Controls */
@@ -607,6 +775,26 @@
             justify-content: center;
         }
 
+        .modal-foto {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--abu);
+            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .modal-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         /* Footer */
         .footer {
             background: var(--hitam);
@@ -678,6 +866,12 @@
         <button class="nav-btn" onclick="showSection('kontak')">
             <i class="fas fa-address-book"></i> Kontak
         </button>
+        <button class="nav-btn nav-export" onclick="exportFoto()">
+            <i class="fas fa-file-export"></i> Export Foto
+        </button>
+        <button class="nav-btn nav-import" onclick="document.getElementById('importFotoInput').click()">
+            <i class="fas fa-file-import"></i> Import Foto
+        </button>
     </nav>
 
     <div class="container">
@@ -694,7 +888,7 @@
                             <i class="fas fa-chalkboard-teacher"></i>
                         </div>
                         <div class="jabatan-title">Wali Kelas</div>
-                        <div class="jabatan-nama">Pak Farih Fauzi</div>
+                        <div class="jabatan-nama">Farih Fauzie</div>
                         <small style="color: var(--abu);">Pembimbing Akademik</small>
                     </div>
 
@@ -765,7 +959,7 @@
         <section id="anggota" class="section">
             <div class="card">
                 <h2 class="card-title"><i class="fas fa-users"></i> Daftar Anggota Kelas</h2>
-                <p style="margin-bottom: 1rem; color: var(--abu);">Total 33 siswa - Klik pada kartu untuk melihat detail</p>
+                <p style="margin-bottom: 1rem; color: var(--abu);">Total 33 siswa - Klik pada kartu untuk melihat detail. Klik icon kamera untuk upload foto.</p>
                 
                 <div class="anggota-grid" id="anggotaGrid">
                     <!-- Generated by JavaScript -->
@@ -824,7 +1018,7 @@
 
             <div class="lab-gallery">
                 <div class="lab-item">
-                    <div class="dsc06001scaled.jpg">
+                    <div class="lab-img">
                         <i class="fas fa-laptop"></i>
                         <!-- Ganti dengan: <img src="foto-lab.jpg" alt="Lab Komputer"> -->
                     </div>
@@ -835,7 +1029,7 @@
                 </div>
 
                 <div class="lab-item">
-                    <div class="dsc06001scaled.jpg">
+                    <div class="lab-img">
                         <i class="fas fa-server"></i>
                         <!-- Ganti dengan: <img src="foto-server.jpg" alt="Server Room"> -->
                     </div>
@@ -900,26 +1094,62 @@
                 </a>
                 
                 <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.9;">
-                    <i class="fas fa-phone"></i> +62 857-0261-0783 (Ketua Kelas<br>
+                    <i class="fas fa-phone"></i> +62 857-0261-0783 (Ketua Kelas)<br>
                     <i class="fas fa-envelope"></i> smkn6.jember@yahoo.com
                 </p>
             </div>
 
             <div class="card" style="margin-top: 2rem;">
                 <h3 class="card-title"><i class="fas fa-map-marker-alt"></i> Alamat Sekolah</h3>
-                <div style="background: #f0f0f0; height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--abu); flex-direction: column; gap: 1rem;">
-                    <i class="fas fa-map fa-3x"></i>
-                    <p>SMK Negeri 6 Jember<br>Jl. PB.Sudirman No.144 Tanggul-Jember</p>
-                    <small>Embed Google Maps di sini</small>
-                </div>
+                <a 
+href="https://maps.app.goo.gl/dbUAVztoj8FpBwxt8" 
+target="_blank"
+style="
+display:inline-block;
+padding:10px 18px;
+background:#c41e3a;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-size:14px;
+font-weight:600;
+margin-top:10px;
+"
+>
+<i class="fas fa-map-marker-alt"></i> Buka Lokasi Sekolah
+</a>
             </div>
         </section>
 
     </div>
 
+    <!-- Hidden File Input untuk Upload Foto -->
+    <input type="file" id="fotoInput" accept="image/*" style="display: none;" onchange="handleFotoUpload(event)">
+
+    <!-- Hidden File Input untuk Import Foto -->
+    <input type="file" id="importFotoInput" accept=".json" style="display: none;" onchange="handleImportFoto(event)">
+
+    <!-- Modal untuk Import Progress -->
+    <div class="import-modal" id="importModal">
+        <div class="import-modal-content">
+            <h3 class="modal-title"><i class="fas fa-file-import"></i> Import Data Foto</h3>
+            <p id="importStatusText">Membaca file...</p>
+            <div class="import-progress">
+                <div class="import-progress-bar" id="importProgressBar"></div>
+            </div>
+            <div class="import-stats" id="importStats"></div>
+            <button class="btn btn-primary" onclick="closeImportModal()" id="importCloseBtn" style="margin-top: 1rem; display: none;">
+                <i class="fas fa-check"></i> Tutup
+            </button>
+        </div>
+    </div>
+
     <!-- Modal untuk Absensi -->
     <div class="modal" id="absensiModal">
         <div class="modal-content">
+            <div class="modal-foto" id="modalFoto">
+                <i class="fas fa-user"></i>
+            </div>
             <h3 class="modal-title">Konfirmasi Kehadiran</h3>
             <p id="modalSiswaName">Nama Siswa</p>
             <div class="modal-actions">
@@ -934,6 +1164,14 @@
                 </button>
             </div>
         </div>
+    </div>
+
+    <!-- Modal Preview Foto -->
+    <div class="foto-preview-modal" id="fotoPreviewModal" onclick="closeFotoPreview()">
+        <img id="fotoPreviewImg" src="" alt="Preview" onclick="event.stopPropagation()">
+        <button class="foto-preview-close" onclick="closeFotoPreview()">
+            <i class="fas fa-times"></i> Tutup
+        </button>
     </div>
 
     <!-- Footer -->
@@ -983,6 +1221,7 @@
         // State Absensi
         let absensiState = {};
         let selectedSiswa = null;
+        let currentUploadId = null;
 
         // Inisialisasi
         document.addEventListener('DOMContentLoaded', function() {
@@ -1009,37 +1248,332 @@
             event.target.closest('.nav-btn').classList.add('active');
         }
 
-        // Render Anggota
-        function renderAnggota() {
-            const grid = document.getElementById('anggotaGrid');
-            grid.innerHTML = siswaData.map(siswa => `
-                <div class="siswa-card" onclick="showSiswaDetail(${siswa.id})">
-                    <div class="siswa-foto">
-                        <i class="fas fa-user"></i>
-                        <!-- Ganti dengan: <img src="foto/${siswa.nim}.jpg" alt="${siswa.nama}"> -->
-                    </div>
-                    <div class="siswa-info">
-                        <div class="siswa-nama">${siswa.nama}</div>
-                        <div class="siswa-nim">${siswa.nim}</div>
-                        <small style="color: var(--merah-primary);">${siswa.jabatan}</small>
-                    </div>
-                </div>
-            `).join('');
+        // ==================== FUNGSI EXPORT & IMPORT FOTO ====================
+
+        // Export semua foto ke file JSON
+        function exportFoto() {
+            const data = {
+                exportDate: new Date().toISOString(),
+                className: "X RPL 3",
+                version: "1.0",
+                photos: {},
+                absensi: absensiState
+            };
+
+            let photoCount = 0;
+
+            // Ambil semua foto dari localStorage
+            siswaData.forEach(siswa => {
+                const foto = localStorage.getItem(`siswa_foto_${siswa.id}`);
+                if (foto) {
+                    data.photos[siswa.id] = {
+                        nama: siswa.nama,
+                        nim: siswa.nim,
+                        base64: foto
+                    };
+                    photoCount++;
+                }
+            });
+
+            if (photoCount === 0) {
+                alert('Tidak ada foto untuk diexport. Silakan upload foto terlebih dahulu di menu Anggota atau Absensi.');
+                return;
+            }
+
+            const jsonStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Foto_X_RPL3_${new Date().toLocaleDateString('id-ID').replace(/\//g, '-')}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            alert(`Berhasil export ${photoCount} foto ke file JSON!\n\nSimpan file ini dengan aman. Jika foto hilang di perangkat lain, gunakan tombol "Import Foto" untuk mengembalikannya.`);
         }
 
-        // Render Absensi
+        // Handle import foto dari file JSON
+        function handleImportFoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validasi tipe file
+            if (!file.name.endsWith('.json')) {
+                alert('Mohon pilih file JSON hasil export!');
+                event.target.value = '';
+                return;
+            }
+
+            // Tampilkan modal progress
+            const modal = document.getElementById('importModal');
+            const progressBar = document.getElementById('importProgressBar');
+            const statusText = document.getElementById('importStatusText');
+            const statsDiv = document.getElementById('importStats');
+            const closeBtn = document.getElementById('importCloseBtn');
+
+            modal.classList.add('active');
+            progressBar.style.width = '0%';
+            statusText.textContent = 'Membaca file...';
+            statsDiv.innerHTML = '';
+            closeBtn.style.display = 'none';
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    if (!data.photos || typeof data.photos !== 'object') {
+                        throw new Error('Format file tidak valid. Pastikan ini adalah file hasil export.');
+                    }
+
+                    const photoIds = Object.keys(data.photos);
+                    const total = photoIds.length;
+                    let successCount = 0;
+                    let errorCount = 0;
+                    let skipCount = 0;
+
+                    statusText.textContent = `Mengimport ${total} foto...`;
+
+                    // Proses import satu per satu dengan delay agar UI terupdate
+                    let index = 0;
+
+                    function processNext() {
+                        if (index >= total) {
+                            // Selesai
+                            progressBar.style.width = '100%';
+                            statusText.textContent = `Import selesai! ${successCount} foto berhasil, ${errorCount} gagal, ${skipCount} dilewati.`;
+                            statsDiv.innerHTML = `
+                                <div class="import-stat success"><i class="fas fa-check"></i> ${successCount} Berhasil</div>
+                                <div class="import-stat error"><i class="fas fa-times"></i> ${errorCount} Gagal</div>
+                                <div class="import-stat info"><i class="fas fa-forward"></i> ${skipCount} Dilewati</div>
+                            `;
+                            closeBtn.style.display = 'inline-flex';
+
+                            // Update tampilan
+                            renderAnggota();
+                            renderAbsensi();
+                            return;
+                        }
+
+                        const id = photoIds[index];
+                        const photoData = data.photos[id];
+                        const percent = Math.round(((index + 1) / total) * 100);
+
+                        try {
+                            // Cek apakah foto sudah ada (skip jika ada dan sama)
+                            const existing = localStorage.getItem(`siswa_foto_${id}`);
+                            if (existing && existing === photoData.base64) {
+                                skipCount++;
+                            } else {
+                                localStorage.setItem(`siswa_foto_${id}`, photoData.base64);
+                                successCount++;
+                            }
+                        } catch (err) {
+                            errorCount++;
+                            console.error(`Gagal import foto ID ${id}:`, err);
+                        }
+
+                        progressBar.style.width = `${percent}%`;
+                        statusText.textContent = `Mengimport ${index + 1} dari ${total} foto...`;
+                        index++;
+
+                        // Delay kecil agar progress bar terlihat
+                        setTimeout(processNext, 50);
+                    }
+
+                    processNext();
+
+                    // Restore absensi state jika ada
+                    if (data.absensi && typeof data.absensi === 'object') {
+                        absensiState = { ...absensiState, ...data.absensi };
+                    }
+
+                } catch (err) {
+                    progressBar.style.width = '100%';
+                    statusText.textContent = 'Gagal membaca file: ' + err.message;
+                    statsDiv.innerHTML = `<div class="import-stat error"><i class="fas fa-exclamation-triangle"></i> Format file tidak valid</div>`;
+                    closeBtn.style.display = 'inline-flex';
+                }
+            };
+
+            reader.onerror = function() {
+                statusText.textContent = 'Gagal membaca file.';
+                statsDiv.innerHTML = `<div class="import-stat error"><i class="fas fa-exclamation-triangle"></i> Gagal membaca file</div>`;
+                closeBtn.style.display = 'inline-flex';
+            };
+
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').classList.remove('active');
+        }
+
+        // ==================== FUNGSI FOTO ====================
+
+        // Ambil foto dari localStorage
+        function getFotoSiswa(id) {
+            return localStorage.getItem(`siswa_foto_${id}`);
+        }
+
+        // Trigger upload foto
+        function triggerUpload(siswaId) {
+            currentUploadId = siswaId;
+            document.getElementById('fotoInput').click();
+        }
+
+        // Handle file upload
+        function handleFotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file || !currentUploadId) return;
+
+            // Validasi tipe file
+            if (!file.type.startsWith('image/')) {
+                alert('Mohon pilih file gambar (JPG, PNG, dll)!');
+                event.target.value = '';
+                return;
+            }
+
+            // Validasi ukuran file (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file terlalu besar! Maksimal 5MB.');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 400;
+                    let width = img.width;
+                    let height = img.height;
+
+                    // Hitung ratio resize
+                    if (width > height) {
+                        if (width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        }
+                    } else {
+                        if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#f0f0f0';
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Compress ke JPEG dengan kualitas 0.7
+                    const base64 = canvas.toDataURL('image/jpeg', 0.7);
+
+                    // Simpan ke localStorage
+                    try {
+                        localStorage.setItem(`siswa_foto_${currentUploadId}`, base64);
+
+                        // Update tampilan
+                        renderAnggota();
+                        renderAbsensi();
+
+                        // Update foto di modal jika sedang terbuka
+                        updateModalFoto(currentUploadId);
+
+                        alert('Foto berhasil disimpan secara permanen!');
+                    } catch (err) {
+                        alert('Gagal menyimpan foto. Storage mungkin penuh. Coba hapus beberapa foto lama atau gunakan foto dengan ukuran lebih kecil.');
+                        console.error('LocalStorage error:', err);
+                    }
+
+                    currentUploadId = null;
+                    event.target.value = '';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Preview foto besar
+        function previewFoto(siswaId) {
+            const foto = getFotoSiswa(siswaId);
+            if (!foto) return;
+
+            document.getElementById('fotoPreviewImg').src = foto;
+            document.getElementById('fotoPreviewModal').classList.add('active');
+        }
+
+        function closeFotoPreview() {
+            document.getElementById('fotoPreviewModal').classList.remove('active');
+            document.getElementById('fotoPreviewImg').src = '';
+        }
+
+        // Update foto di modal absensi
+        function updateModalFoto(siswaId) {
+            const foto = getFotoSiswa(siswaId);
+            const modalFoto = document.getElementById('modalFoto');
+            if (foto) {
+                modalFoto.innerHTML = `<img src="${foto}" alt="Foto">`;
+            } else {
+                modalFoto.innerHTML = '<i class="fas fa-user"></i>';
+            }
+        }
+
+        // ==================== RENDER ANGGOTA ====================
+
+        function renderAnggota() {
+            const grid = document.getElementById('anggotaGrid');
+            grid.innerHTML = siswaData.map(siswa => {
+                const foto = getFotoSiswa(siswa.id);
+                return `
+                    <div class="siswa-card">
+                        <div class="siswa-foto" style="position: relative;">
+                            ${foto 
+                                ? `<img src="${foto}" alt="${siswa.nama}" style="cursor: zoom-in;" onclick="event.stopPropagation(); previewFoto(${siswa.id})">` 
+                                : `<i class="fas fa-user"></i>`
+                            }
+                            <div class="upload-foto-trigger" onclick="event.stopPropagation(); triggerUpload(${siswa.id})" title="Upload/Update Foto">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                        </div>
+                        <div class="siswa-info" onclick="showSiswaDetail(${siswa.id})">
+                            <div class="siswa-nama">${siswa.nama}</div>
+                            <div class="siswa-nim">${siswa.nim}</div>
+                            <small style="color: var(--merah-primary);">${siswa.jabatan}</small>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== RENDER ABSENSI ====================
+
         function renderAbsensi() {
             const grid = document.getElementById('absensiGrid');
             grid.innerHTML = siswaData.map(siswa => {
                 const status = absensiState[siswa.id] || 'belum';
                 const statusClass = status === 'hadir' ? 'hadir' : status === 'tidak' ? 'tidak-hadir' : '';
                 const badgeClass = status === 'hadir' ? 'hadir' : '';
+                const foto = getFotoSiswa(siswa.id);
                 
                 return `
                     <div class="siswa-card ${statusClass}" onclick="openAbsensiModal(${siswa.id})">
                         <div class="siswa-foto" style="position: relative;">
-                            <i class="fas fa-user"></i>
+                            ${foto 
+                                ? `<img src="${foto}" alt="${siswa.nama}">` 
+                                : `<i class="fas fa-user"></i>`
+                            }
                             ${status !== 'belum' ? `<div class="status-badge ${badgeClass}"></div>` : ''}
+                            <div class="upload-foto-trigger" onclick="event.stopPropagation(); triggerUpload(${siswa.id})" title="Upload/Update Foto">
+                                <i class="fas fa-camera"></i>
+                            </div>
                         </div>
                         <div class="siswa-info">
                             <div class="siswa-nama">${siswa.nama}</div>
@@ -1055,10 +1589,15 @@
             updateStats();
         }
 
-        // Modal Functions
+        // ==================== MODAL FUNCTIONS ====================
+
         function openAbsensiModal(id) {
             selectedSiswa = siswaData.find(s => s.id === id);
             document.getElementById('modalSiswaName').textContent = selectedSiswa.nama + ' (' + selectedSiswa.nim + ')';
+            
+            // Update foto di modal
+            updateModalFoto(id);
+            
             document.getElementById('absensiModal').classList.add('active');
         }
 
@@ -1083,7 +1622,8 @@
             }
         }
 
-        // Absensi Controls
+        // ==================== ABSENSI CONTROLS ====================
+
         function setAllHadir() {
             siswaData.forEach(s => absensiState[s.id] = 'hadir');
             renderAbsensi();
@@ -1135,7 +1675,11 @@ ${belum.join('\n') || '-'}
 
         function showSiswaDetail(id) {
             const siswa = siswaData.find(s => s.id === id);
-            alert(`Detail Siswa:\n\nNama: ${siswa.nama}\nNIS: ${siswa.nim}\nJabatan: ${siswa.jabatan}\n\nKlik menu Absensi untuk mencatat kehadiran.`);
+            const foto = getFotoSiswa(id);
+            
+            let fotoInfo = foto ? '\n✅ Foto: Sudah diupload' : '\n❌ Foto: Belum ada';
+            
+            alert(`Detail Siswa:\n\nNama: ${siswa.nama}\nNIS: ${siswa.nim}\nJabatan: ${siswa.jabatan}${fotoInfo}\n\nKlik icon kamera pada kartu untuk upload foto. Klik menu Absensi untuk mencatat kehadiran.`);
         }
 
         // Close modal on outside click
